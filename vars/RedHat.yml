@@ -1,11 +1,13 @@
 ---
-libvirt_os_pkgs:
+libvirt_os_pkgs: '{{ libvirt_redhat_pkgs + (["virt-manager"] if libvirt_has_virt_manager else []) }}'
+libvirt_redhat_pkgs:
   - guestfs-tools
-  - libguestfs-tools
-  - python3-libguestfs
+  - libvirt-client
   - libvirt-daemon-config-network
   - libvirt-daemon-kvm
+  - python3-libguestfs
   - virt-install
-  - virt-manager
   - virt-top
   - virt-viewer
+# EL 10 dropped virt-manager; Fedora still has it
+libvirt_has_virt_manager: '{{ ansible_facts["distribution"] == "Fedora" or ansible_facts["distribution_major_version"] is version("10", "<") }}'
