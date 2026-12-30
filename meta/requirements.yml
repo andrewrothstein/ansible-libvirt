@@ -1,3 +1,7 @@
 ---
+# Installed from git at fixed commits rather than through Ansible Galaxy.
+# main after ansible-qemu PR 1
 - name: andrewrothstein.qemu
-  version: 1.0.3
+  src: https://github.com/andrewrothstein/ansible-qemu.git
+  scm: git
+  version: 9ba2a21976235c28832aa2ea0a29d3c334a2df4c
